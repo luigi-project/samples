@@ -9,8 +9,9 @@
 
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <!-- This file loads the react app built on index.js. The whole app bundle is then injected below through the HTMLWebpackPlugin configuration -->
+    <!-- This file loads the react app built on index.js. The bundle is emitted by webpack at the path referenced below. -->
     <!-- Note that this file acts as the microfrontend entrypoint whereas the index.html would be your Core App entrypoint -->
     <div id="root"></div>
+    <script defer src="/static/js/bundle.main.js"></script>
   </body>
 </html>
