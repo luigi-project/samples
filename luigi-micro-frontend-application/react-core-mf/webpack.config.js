@@ -1,4 +1,3 @@
-const HTMLWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 
@@ -11,9 +10,9 @@ module.exports = function (webpackEnv) {
       publicPath: '/',
       path: isEnvProduction ? path.join(__dirname, '/build') : undefined,
       pathinfo: !isEnvProduction,
-      filename: isEnvProduction ? 'static/js/[name].[contenthash:8].js' : 'static/js/bundle.[name].js',
+      filename: 'static/js/bundle.[name].js',
       // There are also additional JS chunk files if you use code splitting.
-      chunkFilename: isEnvProduction ? 'static/js/[name].[contenthash:8].chunk.js' : 'static/js/[name].chunk.js',
+      chunkFilename: 'static/js/[name].chunk.js',
       globalObject: 'this'
     },
     plugins: [
@@ -27,6 +26,11 @@ module.exports = function (webpackEnv) {
           },
           {
             context: 'public',
+            to: 'sampleapp.html',
+            from: 'sampleapp.html'
+          },
+          {
+            context: 'public',
             to: 'luigi-config.js',
             from: 'luigi-config.js'
           },
@@ -35,34 +39,7 @@ module.exports = function (webpackEnv) {
             to: './luigi-core'
           }
         ]
-      }),
-      // copy and inject the resulting webpack bundle to sampleapp.html instead of index.html
-      new HTMLWebpackPlugin(
-        Object.assign(
-          {},
-          {
-            inject: true,
-            template: './public/sampleapp.html',
-            filename: 'sampleapp.html'
-          },
-          isEnvProduction
-            ? {
-              minify: {
-                removeComments: true,
-                collapseWhitespace: true,
-                removeRedundantAttributes: true,
-                useShortDoctype: true,
-                removeEmptyAttributes: true,
-                removeStyleLinkTypeAttributes: true,
-                keepClosingSlash: true,
-                minifyJS: true,
-                minifyCSS: true,
-                minifyURLs: true
-              }
-            }
-            : undefined
-        )
-      )
+      })
     ],
     module: {
       rules: [
